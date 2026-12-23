@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Dressing secret</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Outfit:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light;--pink:#ffb8cd;--hot:#ff5c93;--wine:#4a0d24;--deep:#320616;--lime:#d9ff4a;--paper:#fff6f8}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}html{overflow-x:clip}
+body{margin:0;background:var(--pink);color:var(--wine);font:400 17px/1.45 Outfit,system-ui,sans-serif;overflow-x:clip}
+main{min-height:100%;overflow:clip;padding:66px max(16px,calc(50% - 264px)) 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+h1,h2{font-family:Unbounded,system-ui,sans-serif;font-weight:800;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,8vw,40px)}
+h2{font-size:clamp(19px,6vw,32px);white-space:nowrap}
+p{margin:0}
+[hidden]{display:none!important}
+button{font:600 17px Outfit,system-ui,sans-serif;color:inherit;cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+.cta{background:var(--lime);color:var(--deep);padding:14px 26px;border-radius:99px;min-height:50px;box-shadow:0 4px 0 var(--wine)}
+.cta:active{transform:translateY(3px);box-shadow:0 1px 0 var(--wine)}
+#mute{position:fixed;right:12px;top:12px;z-index:5;background:var(--paper);border-radius:99px;padding:0 16px;min-height:44px;font-size:15px}
+
+/* armoire */
+#robe{position:relative;width:min(100%,56vh,420px);aspect-ratio:4/5;background:var(--wine);border-radius:18px 18px 8px 8px;padding:14px;margin-top:12px;perspective:1100px}
+#robe::before{content:"";position:absolute;inset:-12px -10px auto;height:18px;background:var(--deep);border-radius:10px}
+#robe::after{content:"";position:absolute;left:18px;right:18px;bottom:-14px;height:14px;background:linear-gradient(90deg,var(--deep) 34px,transparent 34px calc(100% - 34px),var(--deep) calc(100% - 34px))}
+.in{isolation:isolate;position:absolute;inset:14px;background:#ffdfe8;display:grid;grid-template:1fr 1fr/1fr 1fr;border-radius:6px;overflow:hidden}
+.in::before,.in::after{content:"";position:absolute;left:0;right:0;height:6px;background:#c9a24d;top:4%}
+.in::after{top:54%}
+.slot{position:relative;display:grid;place-items:start center;opacity:0;transform:translateY(-26px) rotate(-9deg);transform-origin:50% 5%}
+.slot.on{opacity:1;transform:none;transition:transform .7s cubic-bezier(.3,1.9,.5,1),opacity .15s}
+.slot svg{height:98%;width:100%}
+.door{z-index:1;position:absolute;top:14px;bottom:14px;width:calc(50% - 14px);background:#6b1535;border:3px solid var(--deep);transition:transform 1.3s cubic-bezier(.6,0,.2,1);backface-visibility:visible;padding:0;border-radius:4px}
+.door::before{content:"";position:absolute;inset:7% 11%;border:3px solid #8d2a4e;border-radius:70px 70px 4px 4px}
+.door::after{content:"";position:absolute;top:47%;width:9px;height:46px;border-radius:9px;background:#e3bd62}
+.l{left:14px;transform-origin:0 50%}.l::after{right:9px}
+.r{right:14px;transform-origin:100% 50%}.r::after{left:9px}
+.open .l{transform:rotateY(-112deg)}.open .r{transform:rotateY(112deg)}
+.open .door{pointer-events:none}
+
+/* lumière qui cherche à sortir */
+#box{position:relative;width:100%;display:grid;place-items:center}
+h1,#say,#go{position:relative;z-index:2}
+#robe{z-index:1;animation:shake 2.8s infinite}
+#rays,#leak{position:absolute;pointer-events:none}
+#rays{width:min(260vw,1300px);aspect-ratio:1;left:50%;top:50%;margin:0;translate:-50% -50%;animation:burst 2.8s infinite}
+#rays::before{content:"";position:absolute;inset:0;border-radius:50%;animation:spin 40s linear infinite;
+  background:repeating-conic-gradient(transparent 0,#fffbd6 4deg 6deg,transparent 10deg 15deg,#fffbd6 19deg 21deg,transparent 25deg 36deg);
+  -webkit-mask:radial-gradient(closest-side,#000 25%,transparent 92%);mask:radial-gradient(closest-side,#000 25%,transparent 92%)}
+#leak{z-index:3;inset:-14% -22%;opacity:0;animation:leak 2.8s infinite;
+  background:linear-gradient(90deg,transparent calc(50% - 16px),#fff3a0aa calc(50% - 5px),#fffdf0 calc(50% - 2px) calc(50% + 2px),#fff3a0aa calc(50% + 5px),transparent calc(50% + 16px)) 50% 50%/100% 72% no-repeat,
+  conic-gradient(from 20deg at 50% 50%,transparent 0 8deg,#fff6b8cc 13deg,transparent 19deg 41deg,#fff6b8cc 47deg,transparent 52deg 70deg,#fff6b8cc 75deg,transparent 84deg 103deg,#fff6b8cc 109deg,transparent 114deg 184deg,#fff6b8cc 190deg,transparent 197deg 216deg,#fff6b8cc 223deg,transparent 229deg 252deg,#fff6b8cc 258deg,transparent 265deg 288deg,#fff6b8cc 293deg,transparent 299deg);
+  -webkit-mask:radial-gradient(closest-side,#000 30%,transparent);mask:radial-gradient(closest-side,#000 30%,transparent)}
+.glow{position:absolute;inset:0;z-index:2;background:radial-gradient(#fff 20%,#fff3a0);transition:opacity 1.6s .5s}
+.l{animation:pushl 2.8s infinite}.r{animation:pushr 2.8s infinite}
+.open#robe,.open .door{animation:none}
+.open .glow{opacity:0}
+.open #leak{animation:none;opacity:0;transition:opacity .3s}
+.lit #rays{animation:flash 2.2s ease-out forwards}
+@keyframes shake{0%,46%,100%{transform:none}50%{transform:translate(-5px,1px) rotate(-1.3deg)}54%{transform:translate(6px,-2px) rotate(1.5deg)}58%{transform:translate(-6px,0) rotate(-1.6deg)}62%{transform:translate(5px,-3px) rotate(1.2deg)}68%{transform:none}74%{transform:translate(-7px,0) rotate(-1.8deg)}78%{transform:translate(7px,-3px) rotate(1.9deg)}82%{transform:translate(-5px,0) rotate(-1.2deg)}88%{transform:translate(2px,0) rotate(.5deg)}}
+@keyframes pushl{0%,48%,68%,92%,100%{transform:none}54%,60%{transform:rotateY(-11deg)}76%,82%{transform:rotateY(-19deg)}}
+@keyframes pushr{0%,48%,68%,92%,100%{transform:none}54%,60%{transform:rotateY(11deg)}76%,82%{transform:rotateY(19deg)}}
+@keyframes leak{0%,44%,100%{opacity:.18}54%,60%{opacity:.8}68%{opacity:.35}76%,82%{opacity:1}}
+@keyframes burst{0%,44%,100%{opacity:.22;transform:scale(.8)}54%,60%{opacity:.7;transform:scale(.92)}68%{opacity:.4;transform:scale(.86)}76%,82%{opacity:1;transform:none}}
+@keyframes flash{0%{opacity:1;transform:none}25%{opacity:1;transform:scale(1.35)}100%{opacity:.45;transform:scale(1.05)}}
+@keyframes spin{to{transform:rotate(1turn)}}
+
+/* looks */
+#look{width:100%;display:flex;flex-direction:column;align-items:center;gap:12px}
+#stage{width:100%;height:clamp(290px,43vh,440px);border-radius:24px;background:var(--hot);position:relative;overflow:hidden;transition:background .35s}
+#stage::before{content:"";position:absolute;left:50%;top:50%;width:min(94%,370px);aspect-ratio:1;border-radius:50%;background:#fff;opacity:.25;transform:translate(-50%,-50%)}
+#stage svg{position:relative;height:100%;width:100%}
+.pop{animation:pop .35s ease-out}
+@keyframes pop{from{transform:scale(.96) translateY(-8px)}}
+.pick{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick b{font-weight:600;font-size:15px;align-self:end}
+.pick button{background:var(--paper);border-radius:16px;height:clamp(72px,11vh,96px);padding:5px;border:3px solid transparent}
+.pick button[aria-pressed=true]{border-color:var(--wine);background:var(--lime)}
+.pick svg{width:100%;height:100%}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<button id="mute" type="button" hidden>Couper le son</button>
+<main>
+  <section id="closet" style="display:contents">
+    <h1 id="title">Joyeux Noël</h1>
+    <div id="box"><div id="rays"></div>
+    <div id="robe">
+      <div class="in"><div id="rail" style="display:contents"></div><div class="glow"></div></div>
+      <button class="door l" type="button" aria-label="Ouvrir l’armoire"></button>
+      <button class="door r" type="button" aria-label="Ouvrir l’armoire" tabindex="-1"></button>
+      <div id="leak"></div>
+    </div></div>
+    <p id="say" aria-live="polite" style="font-weight:600;font-size:20px;min-height:50px;padding-top:18px">Touche l’armoire pour l’ouvrir</p>
+    <button id="go" class="cta" type="button" hidden>Créer mes looks</button>
+  </section>
+  <section id="look" hidden>
+    <h2 id="name" aria-live="polite"></h2>
+    <div id="stage"></div>
+    <div class="pick" id="pick"></div>
+    <button id="mix" class="cta" type="button">Look surprise</button>
+    <p>Les vrais arrivent début janvier !</p>
+  </section>
+</main>
+<audio id="music" src="musique.mp3" loop preload="auto"></audio>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse"><rect width="9" height="9" fill="#fffdf9"/><circle cx="2.5" cy="2.5" r="1.3" fill="#2a2326"/><circle cx="7" cy="7" r="1.3" fill="#2a2326"/></pattern>
+  <pattern id="check" width="8" height="8" patternUnits="userSpaceOnUse"><rect width="8" height="8" fill="#e6d9d5"/><path d="M0 2H8M2 0V8" stroke="#6d5555" stroke-width="1.1"/><path d="M0 5.5H8M5.5 0V8" stroke="#a88f8c" stroke-width=".7"/></pattern>
+  <g id="hanger"><path d="M150 72V60q0-7 7-7t7-7-7-7-7 6" fill="none" stroke="#b98d35" stroke-width="4" stroke-linecap="round"/><path d="M104 102L150 72L196 102" fill="none" stroke="#b98d35" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g>
+</defs></svg>
+
+<script>
+{
+  const PRENOM = 'Blanche';   // le prénom affiché sur la première page
+  const $ = i => document.getElementById(i);
+  $('title').textContent = 'Joyeux Noël ' + PRENOM;
+
+  // Chaque pièce est dessinée une seule fois : « b » passe derrière Blanche, « f » devant.
+  const sleeves = (fill, dark, w = 0) => `
+    <g class="al"><path d="M${113 - w} 98Q${97 - w} 103 ${91 - w} 130L${69 - w} 228L${93} 236L112 158Z" fill="${fill}"/></g>
+    <g class="ar"><path d="M${187 + w} 98Q${203 + w} 103 ${209 + w} 130L${231 + w} 228L207 236L188 158Z" fill="${fill}"/>
+    <path d="M${187 + w} 98Q${203 + w} 103 ${209 + w} 130L${231 + w} 228L${219 + w / 2} 232L196 130Z" fill="${dark}" opacity=".5"/></g>`;
+  const cuffs = fill => `<g class="al"><path d="M69 227L94 235L92 247L66 239Z" fill="${fill}"/></g><g class="ar"><path d="M231 227L206 235L208 247L234 239Z" fill="${fill}"/></g>`;
+  const P = {
+    hoodie: {n: 'Le hoodie blanc à pois', k: 'top',
+      b: `<path d="M118 104Q112 66 150 64Q188 66 182 104Q150 124 118 104Z" fill="#f1ebe6"/><path d="M126 102Q122 73 150 72Q178 73 174 102Q150 118 126 102Z" fill="url(#dots)"/>`,
+      f: `${sleeves('#fffdf9', '#ded5d2')}<path d="M112 98Q126 92 130 94Q150 122 170 94Q174 92 188 98Q198 150 195 226H105Q102 150 112 98Z" fill="#fffdf9"/><path d="M188 98Q198 150 195 226H176Q186 150 176 94Z" fill="#e6dedb"/><path d="M130 94Q150 122 170 94L178 97Q152 134 122 97Z" fill="#ebe3df"/><path d="M126 184H174L182 220H118Z" fill="none" stroke="#d8cecb" stroke-width="2.5" stroke-linejoin="round"/><path d="M141 116V146M159 116V142" stroke="#cfc4c1" stroke-width="2.5" stroke-linecap="round"/><path d="M168 134H178" stroke="#2a2326" stroke-width="3"/><path d="M105 224H195V236H105Z" fill="url(#dots)"/>${cuffs('url(#dots)')}`},
+    sweat: {n: 'Le sweat rose', k: 'top',
+      b: `<path d="M126 98Q150 82 174 98Q150 116 126 98Z" fill="#c95c80"/>`,
+      f: `${sleeves('#ff9dbb', '#d9668b')}<path d="M112 98L128 92Q150 116 172 92L188 98Q198 150 195 222H105Q102 150 112 98Z" fill="#ff9dbb"/><path d="M188 98Q198 150 195 222H177Q186 150 174 93Z" fill="#ec7fa2"/><path d="M128 92Q150 116 172 92L177 95Q150 127 123 95Z" fill="#ec7fa2"/><path d="M105 220H195V234H105Z" fill="#ec7fa2"/><path d="M116 222V232M128 222V232M140 222V232M152 222V232M164 222V232M176 222V232M188 222V232" stroke="#ff9dbb" stroke-width="2"/><g class="ar"><path d="M203 142L217 138L221 154L207 158Z" fill="#33262b"/></g>${cuffs('#ec7fa2')}`},
+    check: {n: 'La veste à carreaux', k: 'over',
+      b: `<path d="M108 98H192L200 224H100Z" fill="#b9a6a3"/><path d="M116 106Q108 68 150 66Q192 68 184 106Q150 122 116 106Z" fill="url(#check)"/><path d="M127 104Q122 76 150 75Q178 76 173 104Q150 116 127 104Z" fill="#b9a6a3"/>`,
+      f: `${sleeves('url(#check)', '#6d5555', 5)}<path d="M107 98L128 91Q130 112 137 128L131 224Q112 230 99 224Q98 150 107 98Z" fill="url(#check)"/><path d="M193 98L172 91Q170 112 163 128L169 224Q188 230 201 224Q202 150 193 98Z" fill="url(#check)"/><path d="M193 98Q202 150 201 224L186 227Q192 150 184 95Z" fill="#6d5555" opacity=".25"/><path d="M128 91Q130 112 137 128L131 224M172 91Q170 112 163 128L169 224" fill="none" stroke="#5c4646" stroke-width="3"/><path d="M129 224L125 246M171 224L176 246" stroke="#5c4646" stroke-width="2.5" stroke-linecap="round"/><path d="M99 217Q114 224 131 217M201 217Q186 224 169 217" fill="none" stroke="#5c4646" stroke-width="2"/>${`<g class="al"><path d="M64 226L93 235L91 246L62 238Z" fill="#a88f8c"/></g><g class="ar"><path d="M236 226L207 235L209 246L238 238Z" fill="#a88f8c"/></g>`}`},
+    camel: {n: 'Le manteau chameau', k: 'over',
+      b: `<path d="M106 98H194L206 292H94Z" fill="#6f5b41"/><path d="M122 98Q150 80 178 98Q150 112 122 98Z" fill="#6f5b41"/>`,
+      f: `${sleeves('#a68b66', '#75603f', 8)}<path d="M105 98L127 90Q129 112 138 130L133 296Q110 300 92 294Q94 160 105 98Z" fill="#a68b66"/><path d="M195 98L173 90Q171 112 162 130L167 296Q190 300 208 294Q206 160 195 98Z" fill="#a68b66"/><path d="M195 98Q206 160 208 294L190 297Q196 160 184 94Z" fill="#8c7350"/><path d="M127 90Q129 112 138 130L133 296M173 90Q171 112 162 130L167 296" fill="none" stroke="#75603f" stroke-width="2.5"/>${[142, 176, 210].map(y => `<path d="M112 ${y}H134M166 ${y}H188" stroke="#5a4729" stroke-width="5" stroke-linecap="round"/><circle cx="136" cy="${y}" r="4.5" fill="#5a4729"/><circle cx="164" cy="${y}" r="4.5" fill="none" stroke="#5a4729" stroke-width="2.5"/>`).join('')}<path d="M102 240H126M174 240H198" stroke="#75603f" stroke-width="3" stroke-linecap="round"/><g class="al"><path d="M61 224L93 235L91 248L58 238Z" fill="#8c7350"/></g><g class="ar"><path d="M239 224L207 235L209 248L242 238Z" fill="#8c7350"/></g>`},
+    jean: {n: 'Jean large', k: 'low', b: '',
+      f: `<path d="M115 200H185Q196 240 198 300L202 446H156L150 262L144 446H98L102 300Q104 240 115 200Z" fill="#6f9bd1"/><path d="M185 200Q196 240 198 300L202 446H184Q186 300 174 200Z" fill="#4f7ab2"/><path d="M144 446L150 262L154 380Z" fill="#4f7ab2"/><path d="M115 200H185L187 211H113Z" fill="#4f7ab2"/><path d="M150 211V250M120 214Q122 232 136 233M180 214Q178 232 164 233" fill="none" stroke="#e9c27a" stroke-width="1.8"/>`},
+    jupe: {n: 'Jupe noire', k: 'low', b: '',
+      f: `<path d="M110 300H190L186 442H158L150 312L142 442H114Z" fill="#2f2529"/><path d="M116 200H184L208 312Q150 326 92 312Z" fill="#3d3137"/><path d="M128 212L116 315M142 212L136 319M158 212L164 319M172 212L184 315" stroke="#1f171b" stroke-width="2.5"/><path d="M116 200H184L186 212H114Z" fill="#1f171b"/>`}
+  };
+  const gifts = ['hoodie', 'check', 'camel', 'sweat'];
+  const box = {hoodie: '56 34 188 222', sweat: '56 34 188 222', check: '52 34 196 222', camel: '40 34 220 272', jean: '80 190 140 264', jupe: '80 190 140 136'};
+  const icon = (k, hang) => `<svg viewBox="${hang ? '40 34 220 272' : box[k]}" preserveAspectRatio="${hang ? 'xMidYMin' : 'xMidYMid'} meet" aria-hidden="true">${hang ? '<use href="#hanger"/>' : ''}${P[k].b}${P[k].f}</svg>`;
+
+  // Blanche : longs cheveux bruns, yeux marron-vert, lunettes
+  const eye = x => `<path d="M${x - 7.5} 39Q${x} 29 ${x + 7.5} 39Q${x} 48 ${x - 7.5} 39Z" fill="#fff"/><circle cx="${x}" cy="39" r="4.900" fill="#6b4420"/><circle cx="${x}" cy="39.6" r="3.7" fill="#8a7a34"/><circle cx="${x}" cy="39" r="2.3" fill="#24150c"/><circle cx="${x + 1.8}" cy="37.2" r="1.4" fill="#fff"/><path d="M${x - 8} 39Q${x} 28.5 ${x + 8} 39" fill="none" stroke="#3a2114" stroke-width="2.4" stroke-linecap="round"/>`;
+  const hairBack = `<path d="M150-6Q108-8 110 40Q112 90 104 150Q104 176 122 182H178Q196 176 196 150Q188 90 190 40Q192-8 150-6Z" fill="#4a2a1a"/>`;
+  const skin = `<path d="M140 58H160V90Q174 94 180 102Q150 124 120 102Q126 94 140 90Z" fill="#eebc9b"/><g class="al"><ellipse cx="80" cy="249" rx="9" ry="11" fill="#f8d0b3"/></g><g class="ar"><ellipse cx="220" cy="249" rx="9" ry="11" fill="#eebc9b"/></g>`;
+  const head = `
+    <path d="M122 30Q106 70 114 108Q104 150 116 192Q132 190 133 164Q136 122 128 92Q124 66 130 44Z" fill="#6b3f26"/>
+    <path d="M178 30Q194 70 186 108Q196 150 184 192Q168 190 167 164Q164 122 172 92Q176 66 170 44Z" fill="#57311d"/>
+    <path d="M119 74Q113 130 120 180M181 74Q187 130 180 180" fill="none" stroke="#8a5534" stroke-width="2" stroke-linecap="round"/>
+    <path d="M120 34Q120 6 150 6Q180 6 180 34Q180 70 150 73Q120 70 120 34Z" fill="#f8d0b3"/>
+    <ellipse cx="128" cy="54" rx="6" ry="4" fill="#f39a94" opacity=".55"/><ellipse cx="172" cy="54" rx="6" ry="4" fill="#f39a94" opacity=".55"/>
+    ${eye(136)}${eye(164)}
+    <path d="M129 25Q136 21.500 142 24.500M158 24.500Q164 21.500 171 25" fill="none" stroke="#57311d" stroke-width="2.4" stroke-linecap="round"/>
+    ${['', ' transform="translate(300 0) scale(-1 1)"'].map(t => `<g${t} stroke-linejoin="round" stroke-linecap="round"><path d="M121 28Q134 28.500 144 30Q149 31 148.500 37Q147 51 136.500 51Q125.500 51 123.500 38Q123 32 121 28Z" fill="#fff" fill-opacity=".18" stroke="#9c5424" stroke-width="3.4"/><path d="M121 28Q134 28.500 144 30Q149 31 148.500 37Q147 51 136.500 51Q125.500 51 123.500 38Q123 32 121 28Z" fill="none" stroke="#45210f" stroke-width="3.4" stroke-dasharray="4 7 2 5"/><path d="M121 28L125 30.500" stroke="#f0b35a" stroke-width="1.6"/><path d="M129 45L135 34" stroke="#fff" stroke-width="1.8" opacity=".55"/></g>`).join('')}
+    <path d="M147.500 35Q150 32.500 152.500 35" fill="none" stroke="#9c5424" stroke-width="3" stroke-linecap="round"/>
+    <path d="M148.500 49Q150 51 152 49" fill="none" stroke="#d99a79" stroke-width="2" stroke-linecap="round"/>
+    <path d="M141.5 57Q150 65.5 158.5 57" fill="none" stroke="#b9505a" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M150-8Q112-8 112 42Q114 52 119 58Q118 34 126 24Q140 20 148 4Q160 20 174 24Q182 34 181 58Q186 52 188 42Q188-8 150-8Z" fill="#6b3f26"/>
+    <path d="M150-8Q188-8 188 42Q186 52 181 58Q182 34 174 24Q160 20 148 4Z" fill="#57311d"/>
+    <path d="M122 18Q128 4 142 0" fill="none" stroke="#9a6440" stroke-width="3.5" stroke-linecap="round"/>`;
+  const shoes = `<g fill="#fff"><path d="M96 462Q96 446 118 442H142V462Z"/><path d="M204 462Q204 446 182 442H158V462Z"/></g><path d="M94 460H143V467H94ZM157 460H206V467H157Z" fill="#d9ff4a"/>`;
+  const names = {
+    'hoodie--jean': 'Samedi canapé', 'hoodie--jupe': 'Pause goûter', 'hoodie-check-jean': 'Sortie du lycée', 'hoodie-check-jupe': 'Star du couloir',
+    'hoodie-camel-jean': 'Week-end à Paris', 'hoodie-camel-jupe': 'Fashion week', 'sweat--jean': 'Mercredi en ville', 'sweat--jupe': 'Vie en rose',
+    'sweat-check-jean': 'Ciné entre copines', 'sweat-check-jupe': 'Playlist du matin', 'sweat-camel-jean': 'Balade d’hiver', 'sweat-camel-jupe': 'Premier rang'
+  };
+  const colors = ['#ff5c93', '#8f7bff', '#ff8a4c', '#2fb5a5', '#4d8dff', '#c2185b', '#8f7bff', '#ffc94d', '#2fb5a5', '#4d8dff', '#ff8a4c', '#5b2bb5'];
+  const wear = {top: 'hoodie', over: 'check', low: 'jean'};
+
+  $('rail').innerHTML = gifts.map(k => `<div class="slot" id="s-${k}">${icon(k, true)}</div>`).join('');
+  const order = ['hoodie', 'check', 'jean', 'sweat', 'camel', 'jupe'];
+  $('pick').innerHTML = '<b>Haut</b><b>Veste</b><b>Bas</b>' + order.map(k => `<button type="button" data-k="${k}" aria-label="${P[k].n}">${icon(k)}</button>`).join('');
+
+  const music = $('music');
+  // La danse suit la position réelle dans la musique (16 mesures = 31,475 s)
+  const BEAT = 31.475 / 64;
+  let parts = null, clock = 0, last = 0, amp = 0;
+  const pose = () => {
+    if (!parts) return;
+    const b = clock / BEAT - .13, sway = Math.sin(Math.PI * b), hit = Math.abs(Math.cos(Math.PI * b)), big = Math.floor(b / 8) % 2;
+    const dx = amp * 11 * sway, dy = amp * 7 * hit, set = (c, t) => parts[c].forEach(e => e.setAttribute('transform', t));
+    const k = 1 - dy / 246;                                   // les pieds restent au sol, les genoux plient
+    set('le', `matrix(1 0 ${-dx / 246} ${k} ${dx * 446 / 246} ${446 * (1 - k)})`);
+    set('to', `translate(${dx} ${dy}) rotate(${-amp * 3.5 * sway} 150 215)`);
+    set('he', `rotate(${amp * 6 * sway} 150 92)`);
+    const up = big ? 26 : 9;                                  // toutes les 2 mesures, les bras montent plus haut
+    set('al', `rotate(${amp * up * (.5 + .5 * sway)} 108 112)`);
+    set('ar', `rotate(${-amp * up * (.5 - .5 * sway)} 192 112)`);
+  };
+  const calm = matchMedia('(prefers-reduced-motion:reduce)');
+  const dance = now => {
+    const dt = Math.min(.1, (now - last) / 1000), on = !music.paused && !calm.matches; last = now;
+    if (!$('look').hidden) {
+      if (on) { clock += dt; const gap = music.currentTime - clock; clock += Math.abs(gap) > .25 ? gap : gap * .1; }
+      if (on || amp > .001) { amp += ((on ? 1 : 0) - amp) * Math.min(1, dt * 5); pose(); }
+    }
+    requestAnimationFrame(dance);
+  };
+  requestAnimationFrame(dance);
+
+  const draw = () => {
+    const on = [wear.over, wear.top].filter(Boolean), g = k => P[k];
+    $('stage').innerHTML = `<svg viewBox="0 -18 300 498" role="img" aria-label="Blanche porte : ${[wear.top, wear.over, wear.low].filter(Boolean).map(k => P[k].n).join(', ')}"><ellipse cx="150" cy="466" rx="104" ry="11" fill="#320616" opacity=".28"/><g class="pop" style="transform-origin:150px 460px"><g class="to">${on.map(k => g(k).b).join('')}<g class="he">${hairBack}</g>${skin}</g>${shoes}<g class="le">${g(wear.low).f}</g><g class="to">${g(wear.top).f}${wear.over ? g(wear.over).f : ''}<g class="he">${head}</g></g></g></svg>`;
+    parts = Object.fromEntries(['to', 'he', 'le', 'al', 'ar'].map(c => [c, [...$('stage').querySelectorAll('.' + c)]])); pose();
+    const key = [wear.top, wear.over || '', wear.low].join('-');
+    $('name').textContent = names[key];
+    $('stage').style.background = colors[Object.keys(names).indexOf(key) % colors.length];
+    document.querySelectorAll('#pick button').forEach(b => b.setAttribute('aria-pressed', Object.values(wear).includes(b.dataset.k)));
+  };
+  $('pick').addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const k = b.dataset.k, c = P[k].k;
+    wear[c] = c === 'over' && wear.over === k ? null : k;   // seule la veste peut s’enlever
+    draw();
+  });
+  $('mix').addEventListener('click', () => {
+    const any = a => a[Math.floor(Math.random() * a.length)], was = JSON.stringify(wear);
+    do { wear.top = any(['hoodie', 'sweat']); wear.over = any(['check', 'camel', null]); wear.low = any(['jean', 'jupe']); } while (JSON.stringify(wear) === was);
+    draw();
+  });
+
+  const sound = () => { $('mute').textContent = music.paused ? 'Mettre le son' : 'Couper le son'; };
+  music.addEventListener('play', sound); music.addEventListener('pause', sound);
+  $('mute').addEventListener('click', () => music.paused ? music.play().catch(() => {}) : music.pause());
+  document.addEventListener('visibilitychange', () => { if (document.hidden) music.pause(); });
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  let opened = false;
+  const open = async () => {
+    if (opened) return; opened = true;
+    music.play().catch(() => {});
+    $('mute').hidden = false; sound();
+    $('robe').classList.add('open'); $('box').classList.add('lit'); $('say').textContent = '';
+    await wait(1700);
+    for (const k of gifts) { $('s-' + k).classList.add('on'); $('say').textContent = P[k].n; await wait(1500); }
+    $('say').textContent = 'Tout ça, c’est pour toi !';
+    $('go').hidden = false;
+  };
+  document.querySelectorAll('.door').forEach(d => d.addEventListener('click', open));
+  $('go').addEventListener('click', () => { $('closet').style.display = 'none'; $('look').hidden = false; draw(); scrollTo(0, 0); });
+}
+</script>
+</body>
+</html>
